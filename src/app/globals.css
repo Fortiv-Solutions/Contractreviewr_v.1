@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html, body { height: 100%; }
+body { @apply bg-canvas text-ink font-sans antialiased; font-feature-settings: "cv11", "ss01"; }
+::selection { background: #bfe0df; }
+*:focus-visible { outline: 2px solid #00696A; outline-offset: 2px; border-radius: 6px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #d3ccbf transparent; }
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #d3ccbf; border-radius: 8px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg border text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap; }
+  .btn-md { @apply h-9 px-3.5; }
+  .btn-sm { @apply h-7 px-2.5 text-xs; }
+  .btn-primary { @apply bg-brand text-white border-brand hover:bg-brand-dark; }
+  .btn-secondary { @apply bg-panel text-ink border-line-strong hover:bg-sunken; }
+  .btn-ghost { @apply border-transparent text-ink-soft hover:bg-sunken hover:text-ink; }
+  .btn-danger { @apply bg-risk-critical text-white border-risk-critical hover:opacity-90; }
+  .input { @apply h-9 w-full rounded-lg border border-line-strong bg-panel px-3 text-sm text-ink placeholder:text-ink-faint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-ring/40 disabled:bg-sunken; }
+  .textarea { @apply w-full rounded-lg border border-line-strong bg-panel px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-ring/40; }
+  .th { @apply px-3 py-2 text-left text-xs font-medium text-ink-soft bg-sunken/60 border-b border-line whitespace-nowrap; }
+  .td { @apply px-3 py-2.5 text-sm border-b border-line align-middle; }
+  .link { @apply text-brand hover:underline underline-offset-2; }
+  .panel { @apply rounded-xl border border-line bg-panel shadow-card; }
+}

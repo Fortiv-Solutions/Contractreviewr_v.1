@@ -1,0 +1,20 @@
+import { getDb, closeDb } from "../src/lib/db";
+import { sql } from "drizzle-orm";
+(async () => {
+  const db = await getDb();
+  const q = async (s: any) => (await db.execute(s)).rows;
+  console.log("DOCS by status/type", await q(sql`select status, doc_type, count(*)::int n from documents where is_knowledge=false group by 1,2 order by 1,2`));
+  console.log("FAILED/NEEDS", await q(sql`select d.name, d.status, s.stage, s.error from documents d join processing_stages s on s.document_id=d.id and s.status='failed'`));
+  console.log("FINDINGS", await q(sql`select level::text, count(*)::int n from risk_findings group by 1 order by 1`));
+  console.log("FIN RECORDS", await q(sql`select kind, count(*)::int n from financial_records group by 1`));
+  console.log("TXNS", await q(sql`select count(*)::int n, count(*) filter (where is_anomaly)::int anomalies, count(*) filter (where is_recurring)::int recurring from bank_transactions`));
+  console.log("COVENANTS", await q(sql`select name, operator, threshold::text, status from covenants`));
+  console.log("RISK LEVELS", await q(sql`select risk_level::text, count(*)::int from documents where is_knowledge=false group by 1`));
+  console.log("EXPIRING", await q(sql`select name, expiry_date::text from documents where expiry_date is not null order by expiry_date limit 6`));
+  console.log("WF EXEC", await q(sql`select status, count(*)::int from workflow_executions group by 1`));
+  console.log("TASKS", await q(sql`select source, count(*)::int from tasks group by 1`));
+  console.log("APPROVALS", await q(sql`select status, count(*)::int from approvals group by 1`));
+  console.log("CHUNKS", await q(sql`select source_type, count(*)::int from chunks group by 1`));
+  console.log("BANK PDF recon", await q(sql`select d.name, r.data->'reconciliation'->>'ok' ok, r.data->'totals'->>'count' n from financial_records r join documents d on d.id=r.document_id where r.kind='bank_statement'`));
+  await closeDb();
+})();
